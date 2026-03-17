@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cloud Pastries - Sip on Sweetness &amp; Clouds</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Playfair Display for headings and Montserrat for body -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sky-soft': '#FFF1F2',
+            'cloud-white': '#FFFAF5',
+            'pastry-accent': '#FDA4AF',
+            'pastry-cream': '#FEF3C7',
+            'mist-blue': '#94A3B8'
+          },
+          fontFamily: {
+            'serif': ['"Playfair Display"', 'serif'],
+            'sans': ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-animations">
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  </style>
+<style data-purpose="typography">
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #4A3737;
+      background-color: #FFFAF5;
+    }
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- BEGIN: Navigation -->
+<nav class="fixed top-0 w-full z-50 glass-effect border-b border-rose-100" data-purpose="main-navigation">
+<div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+<div class="text-2xl font-serif font-bold text-pastry-accent flex items-center gap-2">
+<span>☁️</span> Cloud Pastries
+      </div>
+<!-- Mobile Friendly Nav -->
+<div class="flex gap-4">
+<a class="text-sm font-medium hover:text-pastry-accent transition-colors" href="#menu">Menu</a>
+<a class="text-sm font-medium hover:text-pastry-accent transition-colors" href="#features">About</a>
+</div>
+</div>
+</nav>
+<!-- END: Navigation -->
+<!-- BEGIN: Hero Section -->
+<section class="relative pt-24 pb-16 px-6 bg-gradient-to-b from-rose-50 to-white overflow-hidden" data-purpose="hero-container" id="hero">
+<!-- Decorative Clouds Background Elements -->
+<div class="absolute top-20 -left-10 w-40 h-40 bg-white rounded-full opacity-60 blur-3xl"></div>
+<div class="absolute bottom-10 -right-10 w-64 h-64 bg-rose-100 rounded-full opacity-30 blur-3xl"></div>
+<div class="max-w-6xl mx-auto flex flex-col items-center text-center">
+<div class="relative w-full max-w-sm mb-12 animate-float" data-purpose="hero-image-wrapper">
+<!-- Image of a beautiful croissant or pastry plate -->
+<img alt="Beautifully flaky golden croissant on a marble plate" class="rounded-[3rem] shadow-2xl shadow-rose-100 w-full h-auto object-cover border-8 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD11Tissavx0CVV70t9byLYFIGU4ZIsicAOp3DVOtNnwJu3R6L8xREZvfW9U11-8dB4WQkiOqq9w4qHjWlGzOu-9YX28PtIovlxHcSU1bu-b3th_ihfTOc8BwG7F9nNp1ulUr-7SExYqPy0fGPZTbSVUf4mgG5Y25QrZNHrt0qGL_9u3fFydLQSTT3rIKLGswdcM4CrKYXWvVRqvAoIi1NU_r-kmhiDOjvca2a8RinMTid3v2Ge2TnzIQKR1o-8WWvjXCrd8n_f-CF"/>
+</div>
+<h1 class="text-4xl md:text-6xl font-bold mb-6 text-slate-800 leading-tight">
+        Sip on <span class="italic text-pastry-accent">Sweetness</span> &amp; <span class="text-mist-blue">Clouds</span>
+</h1>
+<p class="text-lg text-slate-500 max-w-lg mb-8 leading-relaxed">
+        Discover the ethereal texture of our hand-crafted bakes. A sanctuary for seekers of delicate flavors and airy delights.
+      </p>
+<div class="flex gap-4">
+<button class="bg-pastry-accent text-white px-8 py-3 rounded-full font-medium shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
+          Order Now
+        </button>
+<button class="bg-white border border-rose-200 text-slate-600 px-8 py-3 rounded-full font-medium hover:bg-rose-50 transition-all">
+          View Menu
+        </button>
+</div>
+</div>
+</section>
+<!-- END: Hero Section -->
+<!-- BEGIN: Menu Section -->
+<section class="py-20 px-6 bg-white" data-purpose="menu-section" id="menu">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-16">
+<span class="text-sm uppercase tracking-widest text-pastry-accent font-bold mb-2 block">The Collection</span>
+<h2 class="text-3xl md:text-4xl font-bold text-slate-800">Celestial Bakes</h2>
+</div>
+<div class="grid gap-8" data-purpose="menu-items">
+<!-- Item 1 -->
+<div class="flex justify-between items-start border-b border-rose-50 pb-6 group">
+<div class="max-w-[70%]">
+<h3 class="text-xl font-bold text-slate-700 group-hover:text-pastry-accent transition-colors">Vanilla Bean Croissant</h3>
+<p class="text-sm text-slate-400 mt-1">Multi-layered buttery pastry infused with Madagascar vanilla bean, finished with a dusting of cloud sugar.</p>
+</div>
+<span class="text-lg font-serif italic text-slate-500">$5.50</span>
+</div>
+<!-- Item 2 -->
+<div class="flex justify-between items-start border-b border-rose-50 pb-6 group">
+<div class="max-w-[70%]">
+<h3 class="text-xl font-bold text-slate-700 group-hover:text-pastry-accent transition-colors">Lavender Macaron</h3>
+<p class="text-sm text-slate-400 mt-1">A delicate almond shell with organic lavender ganache and a hint of wild honey. Light as air.</p>
+</div>
+<span class="text-lg font-serif italic text-slate-500">$3.25</span>
+</div>
+<!-- Item 3 -->
+<div class="flex justify-between items-start border-b border-rose-50 pb-6 group">
+<div class="max-w-[70%]">
+<h3 class="text-xl font-bold text-slate-700 group-hover:text-pastry-accent transition-colors">Cloud Cream Puff</h3>
+<p class="text-sm text-slate-400 mt-1">Crisp choux pastry filled with our signature whipped chantilly cream and seasonal fruit preserves.</p>
+</div>
+<span class="text-lg font-serif italic text-slate-500">$6.75</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Menu Section -->
+<!-- BEGIN: Features Section -->
+<section class="py-20 px-6 bg-rose-50/50" data-purpose="features-section" id="features">
+<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+<!-- Feature Card 1 -->
+<div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-rose-100 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mb-6 text-3xl">
+          🌾
+        </div>
+<h3 class="text-2xl font-bold mb-4 text-slate-800">Artisanal Flour</h3>
+<p class="text-slate-500 leading-relaxed">
+          We use only stone-milled, organic heritage flours to ensure every pastry has a unique depth of flavor and the perfect, delicate structure.
+        </p>
+</div>
+<!-- Feature Card 2 -->
+<div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-rose-100 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mb-6 text-3xl">
+          🧸
+        </div>
+<h3 class="text-2xl font-bold mb-4 text-slate-800">Cozy Corner</h3>
+<p class="text-slate-500 leading-relaxed">
+          Our bakery is designed to be a soft haven. With warm lighting and plush seating, it's the perfect place for a slow morning or a sweet escape.
+        </p>
+</div>
+</div>
+</section>
+<!-- END: Features Section -->
+<!-- BEGIN: Footer -->
+<footer class="py-12 px-6 bg-white border-t border-rose-100" data-purpose="site-footer">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-center md:text-left">
+<h2 class="text-2xl font-serif font-bold text-pastry-accent">Cloud Pastries</h2>
+<p class="text-sm text-slate-400 mt-2">123 Ethereal Lane, Sky Harbor, CA</p>
+</div>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-pastry-accent transition-colors" href="#">Instagram</a>
+<a class="text-slate-400 hover:text-pastry-accent transition-colors" href="#">Pinterest</a>
+<a class="text-slate-400 hover:text-pastry-accent transition-colors" href="#">Contact</a>
+</div>
+<div class="text-xs text-slate-300">
+        © 2023 Cloud Pastries Co. All rights reserved.
+      </div>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>

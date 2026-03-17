@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cloud Coffee - Sip on Sunshine &amp; Clouds</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Playfair Display for headings and Montserrat for body -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sky-soft': '#E0F2FE',
+            'cloud-white': '#F8FAFC',
+            'coffee-accent': '#8B5CF6',
+            'mist-blue': '#94A3B8'
+          },
+          fontFamily: {
+            'serif': ['"Playfair Display"', 'serif'],
+            'sans': ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-animations">
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  </style>
+<style data-purpose="typography">
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #1E293B;
+      background-color: #F8FAFC;
+    }
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- BEGIN: Navigation -->
+<nav class="fixed top-0 w-full z-50 glass-effect border-b border-sky-100" data-purpose="main-navigation">
+<div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+<div class="text-2xl font-serif font-bold text-coffee-accent flex items-center gap-2">
+<span>☁️</span> Cloud Coffee
+      </div>
+<!-- Mobile Friendly Nav (simplified for landing page) -->
+<div class="flex gap-4">
+<a class="text-sm font-medium hover:text-coffee-accent transition-colors" href="#menu">Menu</a>
+<a class="text-sm font-medium hover:text-coffee-accent transition-colors" href="#features">About</a>
+</div>
+</div>
+</nav>
+<!-- END: Navigation -->
+<!-- BEGIN: Hero Section -->
+<section class="relative pt-24 pb-16 px-6 bg-gradient-to-b from-sky-50 to-white overflow-hidden" data-purpose="hero-container" id="hero">
+<!-- Decorative Clouds Background Elements -->
+<div class="absolute top-20 -left-10 w-40 h-40 bg-white rounded-full opacity-60 blur-3xl"></div>
+<div class="absolute bottom-10 -right-10 w-64 h-64 bg-sky-200 rounded-full opacity-30 blur-3xl"></div>
+<div class="max-w-6xl mx-auto flex flex-col items-center text-center">
+<div class="relative w-full max-w-sm mb-12 animate-float" data-purpose="hero-image-wrapper">
+<!-- Image of a coffee cup with latte art -->
+<img alt="Beautiful Latte Art with Cloud Shapes" class="rounded-[3rem] shadow-2xl shadow-sky-200 w-full h-auto object-cover border-8 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8CRPeuPoulkeWKNzMLfD3oqYjlQoB9Vni2Tod-NxWHtHrjq_IltZY0tITBoXElwPa_M3RBwWwe6ZIR9pDd93lwGyPXBWHsd1dskLl64nGKTPCMrFGX3A9LamQ_K5VC5hYZFvqbOr3KvIzl3nD9ku9MiN2tqoF4_O-bfF9oAmdnHNAcV1QQrScE8XdK7A6irwS0D_ADh_gROx5eNDt_FhS49YWcidnn7ZhZEUAWwc6Ht9XjzYHNX72kFpidhISNQWG4tvIOc3-8jp5"/>
+</div>
+<h1 class="text-4xl md:text-6xl font-bold mb-6 text-slate-800 leading-tight">
+        Sip on <span class="italic text-coffee-accent">Sunshine</span> &amp; <span class="text-mist-blue">Clouds</span>
+</h1>
+<p class="text-lg text-slate-500 max-w-lg mb-8 leading-relaxed">
+        Experience the ethereal blend of premium roast and airy textures. A sanctuary for dreamers and coffee lovers alike.
+      </p>
+<div class="flex gap-4">
+<button class="bg-coffee-accent text-white px-8 py-3 rounded-full font-medium shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
+          Order Now
+        </button>
+<button class="bg-white border border-sky-200 text-slate-600 px-8 py-3 rounded-full font-medium hover:bg-sky-50 transition-all">
+          View Menu
+        </button>
+</div>
+</div>
+</section>
+<!-- END: Hero Section -->
+<!-- BEGIN: Menu Section -->
+<section class="py-20 px-6 bg-white" data-purpose="menu-section" id="menu">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-16">
+<span class="text-sm uppercase tracking-widest text-coffee-accent font-bold mb-2 block">The Collection</span>
+<h2 class="text-3xl md:text-4xl font-bold text-slate-800">Celestial Brews</h2>
+</div>
+<div class="grid gap-8" data-purpose="menu-items">
+<!-- Item 1 -->
+<div class="flex justify-between items-start border-b border-sky-50 pb-6 group">
+<div class="max-w-[70%]">
+<h3 class="text-xl font-bold text-slate-700 group-hover:text-coffee-accent transition-colors">Cloud Cold Brew</h3>
+<p class="text-sm text-slate-400 mt-1">12-hour steep topped with our signature vanilla-bean cold foam. Airy &amp; bold.</p>
+</div>
+<span class="text-lg font-serif italic text-slate-500">$6.50</span>
+</div>
+<!-- Item 2 -->
+<div class="flex justify-between items-start border-b border-sky-50 pb-6 group">
+<div class="max-w-[70%]">
+<h3 class="text-xl font-bold text-slate-700 group-hover:text-coffee-accent transition-colors">Lavender Sky Latte</h3>
+<p class="text-sm text-slate-400 mt-1">Espresso infused with organic lavender and oat milk, finished with a puff of honey foam.</p>
+</div>
+<span class="text-lg font-serif italic text-slate-500">$5.75</span>
+</div>
+<!-- Item 3 -->
+<div class="flex justify-between items-start border-b border-sky-50 pb-6 group">
+<div class="max-w-[70%]">
+<h3 class="text-xl font-bold text-slate-700 group-hover:text-coffee-accent transition-colors">Classic Espresso</h3>
+<p class="text-sm text-slate-400 mt-1">A double shot of our solar-dried single origin beans. Pure sunshine.</p>
+</div>
+<span class="text-lg font-serif italic text-slate-500">$3.50</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Menu Section -->
+<!-- BEGIN: Features Section -->
+<section class="py-20 px-6 bg-sky-50/50" data-purpose="features-section" id="features">
+<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+<!-- Feature Card 1 -->
+<div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-sky-100 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mb-6 text-3xl">
+          🌱
+        </div>
+<h3 class="text-2xl font-bold mb-4 text-slate-800">Sustainable Beans</h3>
+<p class="text-slate-500 leading-relaxed">
+          We source directly from eco-conscious farms that prioritize the earth as much as the roast. Every bean is ethically harvested and solar-dried.
+        </p>
+</div>
+<!-- Feature Card 2 -->
+<div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-sky-100 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mb-6 text-3xl">
+          ☁️
+        </div>
+<h3 class="text-2xl font-bold mb-4 text-slate-800">Dreamy Atmosphere</h3>
+<p class="text-slate-500 leading-relaxed">
+          Designed to be your soft place to land. With minimalist decor and natural light, our space is a haven for focused work and quiet reflection.
+        </p>
+</div>
+</div>
+</section>
+<!-- END: Features Section -->
+<!-- BEGIN: Footer -->
+<footer class="py-12 px-6 bg-white border-t border-sky-100" data-purpose="site-footer">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-center md:text-left">
+<h2 class="text-2xl font-serif font-bold text-coffee-accent">Cloud Coffee</h2>
+<p class="text-sm text-slate-400 mt-2">123 Ethereal Lane, Sky Harbor, CA</p>
+</div>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-coffee-accent transition-colors" href="#">Instagram</a>
+<a class="text-slate-400 hover:text-coffee-accent transition-colors" href="#">Twitter</a>
+<a class="text-slate-400 hover:text-coffee-accent transition-colors" href="#">Contact</a>
+</div>
+<div class="text-xs text-slate-300">
+        © 2023 Cloud Coffee Co. All rights reserved.
+      </div>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>

@@ -1,0 +1,7 @@
+.env
+node_modules/
+.agents/skills/stitch/node_modules/
+stitch-sdk/
+*.json
+!package.json
+!tsconfig.json

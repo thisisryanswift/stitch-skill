@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d41111",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221010",
+            },
+            fontFamily: {
+              "display": ["Newsreader", "serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .drop-cap::first-letter {
+            float: left;
+            font-size: 3.5rem;
+            line-height: 1;
+            padding-top: 0.1rem;
+            padding-right: 0.5rem;
+            padding-left: 0.1rem;
+            font-weight: 800;
+            color: #1a1a1a;
+        }
+        .column-divider {
+            border-right: 1px solid #e5e7eb;
+        }
+        @media (max-width: 1024px) {
+            .column-divider {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+                padding-bottom: 2rem;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-[1280px] mx-auto px-6 lg:px-12 py-8">
+<!-- Masthead Section -->
+<header class="border-b-4 border-slate-900 dark:border-slate-100 pb-2 mb-1">
+<div class="flex flex-col items-center justify-center text-center space-y-4">
+<div class="w-full flex justify-between items-end border-b border-slate-300 dark:border-slate-700 pb-2 text-xs uppercase tracking-widest font-semibold">
+<span>Vol. LXIV ... No. 12,408</span>
+<span class="text-xl sm:text-2xl font-bold tracking-tighter">THE CHRONICLE</span>
+<span>Established 1924</span>
+</div>
+<h1 class="text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter uppercase leading-none py-4">
+                The Personal Gazette
+            </h1>
+<div class="w-full border-y-2 border-slate-900 dark:border-slate-100 py-2 flex justify-between items-center text-sm font-bold uppercase tracking-wide">
+<span>New York, Thursday, October 24, 2024</span>
+<div class="hidden md:flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Politics</a>
+<a class="hover:text-primary transition-colors" href="#">Philosophy</a>
+<a class="hover:text-primary transition-colors" href="#">Technology</a>
+<a class="hover:text-primary transition-colors" href="#">The Arts</a>
+</div>
+<span>Price: $2.00</span>
+</div>
+</div>
+</header>
+<!-- Main Content Grid -->
+<main class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+<!-- Left Column: Lead Story -->
+<div class="lg:col-span-6 column-divider pr-0 lg:pr-8">
+<article class="space-y-4">
+<h2 class="text-4xl md:text-5xl font-black leading-tight tracking-tight italic">
+                    The Silent Evolution of Modern Digital Architecture and the Death of Permanence
+                </h2>
+<p class="text-lg font-bold text-slate-700 dark:text-slate-300 leading-snug border-b border-slate-200 dark:border-slate-800 pb-4">
+                    In an era defined by ephemeral interactions, the foundational structures of our digital lives are shifting toward a decentralized, transient state that challenges our historical concepts of record-keeping.
+                </p>
+<div class="drop-cap text-base leading-relaxed text-justify space-y-4">
+<p>
+                        The rapid shift toward decentralized systems has fundamentally altered how we perceive digital permanence. In this exhaustive study, we examine the historical precedents of information theory and their application to the current landscape of the global web. We find that the architecture we once thought was immutable is, in fact, as fragile as the parchment of antiquity.
+                    </p>
+<p>
+                        As we navigate this new terrain, the role of the individual curator becomes paramount. No longer can we rely on centralized institutions to maintain the integrity of our collective memory. The decentralization of data, while promising liberty, also introduces a profound risk of fragmentation. 
+                    </p>
+<p>
+                        Consider the implications of the "Link Rot" phenomenon, where the very citations that build the scaffolding of human knowledge disappear at an alarming rate. Our digital libraries are burning in silence, and we are the witnesses to a slow-motion Alexandria.
+                    </p>
+</div>
+<div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+<h3 class="text-xl font-bold uppercase tracking-tighter mb-2">Secondary Implications</h3>
+<p class="text-sm leading-relaxed">
+                        The sociological impact of this shift is only now being realized by researchers at the forefront of digital humanities. We must ask ourselves: if the record of today is gone tomorrow, what weight do our current actions hold in the eyes of history?
+                    </p>
+</div>
+</article>
+</div>
+<!-- Middle Column: Supporting Stories -->
+<div class="lg:col-span-3 column-divider pr-0 lg:pr-8">
+<div class="flex flex-col gap-8">
+<article class="space-y-2">
+<h3 class="text-2xl font-bold leading-tight hover:text-primary cursor-pointer">The Resurgence of the Analog Mind</h3>
+<p class="text-sm italic text-slate-600 dark:text-slate-400">By Arthur Penhaligon</p>
+<p class="text-sm leading-relaxed text-justify">
+                        There is a growing movement among the youth to return to tactile media. From vinyl records to fountain pens, the quest for "friction" in a frictionless world has become a defining characteristic of the new decade.
+                    </p>
+</article>
+<hr class="border-slate-200 dark:border-slate-800"/>
+<article class="space-y-2">
+<h3 class="text-2xl font-bold leading-tight hover:text-primary cursor-pointer">Urban Solitude in the Megacity</h3>
+<p class="text-sm leading-relaxed text-justify drop-cap">
+                        Walking through the canyons of glass and steel, one feels a peculiar brand of loneliness. The city is more crowded than ever, yet the spaces between us have grown wider, filled with the invisible signals of a billion handheld devices.
+                    </p>
+</article>
+<hr class="border-slate-200 dark:border-slate-800"/>
+<div class="bg-slate-100 dark:bg-slate-900 p-4 border border-slate-300 dark:border-slate-700">
+<h4 class="font-bold text-xs uppercase tracking-widest mb-2 text-primary border-b border-primary/30 pb-1">Editorial</h4>
+<p class="text-sm font-bold leading-tight mb-2">The Cost of Convenience</p>
+<p class="text-xs leading-normal">
+                        We have traded our privacy for the sake of speed. It is a bargain that future generations may find incomprehensible, yet we signed the dotted line with a smile.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar / Briefs -->
+<div class="lg:col-span-3">
+<aside class="space-y-8">
+<section>
+<h4 class="text-lg font-black uppercase tracking-tighter border-b-2 border-slate-900 dark:border-slate-100 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">dynamic_feed</span>
+                        Briefs from the Field
+                    </h4>
+<ul class="space-y-4 text-sm">
+<li class="border-b border-dotted border-slate-400 dark:border-slate-600 pb-2">
+<strong class="uppercase text-xs">London:</strong> New exhibition at the Tate explores the concept of "Nothingness" through empty frames.
+                        </li>
+<li class="border-b border-dotted border-slate-400 dark:border-slate-600 pb-2">
+<strong class="uppercase text-xs">Tokyo:</strong> Record sales reported for manual typewriters as digital fatigue reaches all-time high.
+                        </li>
+<li class="border-b border-dotted border-slate-400 dark:border-slate-600 pb-2">
+<strong class="uppercase text-xs">Berlin:</strong> Underground jazz scene flourishes in abandoned Cold War bunkers.
+                        </li>
+</ul>
+</section>
+<section class="bg-background-light dark:bg-background-dark border-2 border-slate-900 dark:border-slate-100 p-4">
+<h4 class="text-sm font-black uppercase tracking-widest mb-3 text-center border-b border-slate-300 dark:border-slate-700 pb-2">Classifieds</h4>
+<div class="space-y-3 text-[10px] uppercase leading-tight">
+<div class="pb-2 border-b border-slate-200 dark:border-slate-800">
+<p class="font-bold">WANTED: TRANSLATOR</p>
+<p>Fluent in ancient Aramaic for private manuscript project. Discretion a must.</p>
+</div>
+<div class="pb-2 border-b border-slate-200 dark:border-slate-800">
+<p class="font-bold">FOR SALE: 1954 HERMES 3000</p>
+<p>Mint condition. Original case. Serious inquiries only via post.</p>
+</div>
+<div>
+<p class="font-bold">LOST: A SENSE OF TIME</p>
+<p>Last seen somewhere between 2019 and the present. Reward offered.</p>
+</div>
+</div>
+</section>
+<section>
+<h4 class="text-lg font-black uppercase tracking-tighter border-b-2 border-slate-900 dark:border-slate-100 mb-4">Stock Indices</h4>
+<div class="grid grid-cols-2 gap-2 text-xs font-bold">
+<div class="flex justify-between border-b border-slate-300 dark:border-slate-700"><span>SILVER</span> <span class="text-primary">↑ 1.4%</span></div>
+<div class="flex justify-between border-b border-slate-300 dark:border-slate-700"><span>INK</span> <span class="text-slate-500">→ 0.0%</span></div>
+<div class="flex justify-between border-b border-slate-300 dark:border-slate-700"><span>COFFEE</span> <span class="text-primary">↑ 4.2%</span></div>
+<div class="flex justify-between border-b border-slate-300 dark:border-slate-700"><span>VINYL</span> <span class="text-primary">↑ 0.8%</span></div>
+</div>
+</section>
+<div class="pt-4">
+<div class="w-full aspect-square bg-slate-200 dark:bg-slate-800 flex items-center justify-center p-8 grayscale opacity-50 contrast-125">
+<div class="border-4 border-slate-400 dark:border-slate-600 w-full h-full flex items-center justify-center text-center">
+<span class="text-xs font-bold uppercase tracking-[0.3em] rotate-[-45deg]">Advertisement</span>
+</div>
+</div>
+<p class="text-[10px] text-center mt-2 uppercase tracking-widest text-slate-500">Proprietary Notice</p>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-16 border-t-4 border-slate-900 dark:border-slate-100 pt-8 pb-12">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-left space-y-2">
+<h2 class="text-3xl font-black tracking-tighter uppercase">The Chronicle</h2>
+<p class="text-xs uppercase tracking-widest text-slate-500">Quality Journalism Since 1924</p>
+</div>
+<div class="flex gap-8 text-xs font-bold uppercase tracking-widest">
+<a class="hover:text-primary underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4" href="#">Archives</a>
+<a class="hover:text-primary underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4" href="#">Subscription</a>
+<a class="hover:text-primary underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4" href="#">Privacy Policy</a>
+<a class="hover:text-primary underline decoration-slate-300 dark:decoration-slate-700 underline-offset-4" href="#">Letters to Editor</a>
+</div>
+<div class="flex gap-4">
+<button class="size-10 rounded-full border border-slate-900 dark:border-slate-100 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">rss_feed</span>
+</button>
+<button class="size-10 rounded-full border border-slate-900 dark:border-slate-100 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">mail</span>
+</button>
+</div>
+</div>
+<div class="mt-12 text-center text-[10px] uppercase tracking-[0.5em] text-slate-400">
+            © 2024 The Personal Gazette Publishing Co. All Rights Reserved.
+        </div>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEURAL_OVERRIDE | Cyberpunk Blog</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts for futuristic/monospace feel -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&amp;family=Orbitron:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cyber-black': '#1a1a1a',
+            'neon-green': '#39ff14',
+            'deep-purple': '#bc13fe',
+            'cyber-gray': '#2a2a2a',
+          },
+          fontFamily: {
+            mono: ['"Fira Code"', 'monospace'],
+            orbitron: ['Orbitron', 'sans-serif'],
+          },
+          boxShadow: {
+            'neon-green': '0 0 10px #39ff14, 0 0 20px #39ff14',
+            'neon-purple': '0 0 10px #bc13fe, 0 0 20px #bc13fe',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="global-effects">
+    body {
+      background-color: #1a1a1a;
+      background-image: 
+        linear-gradient(rgba(57, 255, 20, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+      color: #e5e7eb;
+      font-family: 'Fira Code', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Flickering Neon Animation */
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 0 0 4px #fff, 0 0 11px #fff, 0 0 19px #fff, 0 0 40px #39ff14, 0 0 80px #39ff14, 0 0 90px #39ff14, 0 0 100px #39ff14, 0 0 150px #39ff14;
+        opacity: 1;
+      }
+      20%, 24%, 55% {        
+        text-shadow: none;
+        opacity: 0.7;
+      }
+    }
+
+    @keyframes flicker-purple {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 0 0 4px #fff, 0 0 11px #fff, 0 0 19px #fff, 0 0 40px #bc13fe, 0 0 80px #bc13fe, 0 0 90px #bc13fe, 0 0 100px #bc13fe, 0 0 150px #bc13fe;
+        opacity: 1;
+      }
+      20%, 24%, 55% {        
+        text-shadow: none;
+        opacity: 0.8;
+      }
+    }
+
+    .flicker-green {
+      animation: flicker 4s infinite alternate;
+    }
+
+    .flicker-purple {
+      animation: flicker-purple 3.5s infinite alternate;
+    }
+
+    .glow-green {
+      text-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14;
+    }
+
+    .glow-purple {
+      text-shadow: 0 0 10px #bc13fe, 0 0 20px #bc13fe;
+    }
+
+    .terminal-border {
+      border: 1px solid #39ff14;
+      box-shadow: inset 0 0 5px rgba(57, 255, 20, 0.3);
+    }
+
+    /* Improved Scanning Line */
+    .scanline {
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to bottom, transparent, rgba(57, 255, 20, 0.2), transparent);
+      position: fixed;
+      top: 0;
+      z-index: 100;
+      pointer-events: none;
+      animation: scanline 6s linear infinite;
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.1);
+    }
+
+    @keyframes scanline {
+      0% { transform: translateY(-100vh); }
+      100% { transform: translateY(200vh); }
+    }
+
+    /* Digital Glitch Hover Effect */
+    .glitch-hover-effect {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .glitch-hover-effect:hover {
+      transform: skewX(-3deg);
+      text-shadow: 2px 0 #bc13fe, -2px 0 #39ff14;
+    }
+
+    .glitch-hover-effect::before,
+    .glitch-hover-effect::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: inherit;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      display: none;
+    }
+
+    .glitch-hover-effect:hover::before {
+      display: block;
+      left: 2px;
+      text-shadow: -1px 0 #ff00c1;
+      animation: glitch-anim-1 0.3s infinite linear alternate-reverse;
+    }
+
+    .glitch-hover-effect:hover::after {
+      display: block;
+      left: -2px;
+      text-shadow: -1px 0 #00fff9;
+      animation: glitch-anim-2 0.3s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim-1 {
+      0% { clip-path: inset(20% 0 30% 0); }
+      20% { clip-path: inset(60% 0 10% 0); }
+      40% { clip-path: inset(40% 0 50% 0); }
+      60% { clip-path: inset(80% 0 5% 0); }
+      80% { clip-path: inset(10% 0 70% 0); }
+      100% { clip-path: inset(30% 0 20% 0); }
+    }
+
+    @keyframes glitch-anim-2 {
+      0% { clip-path: inset(15% 0 15% 0); }
+      20% { clip-path: inset(35% 0 35% 0); }
+      40% { clip-path: inset(5% 0 85% 0); }
+      60% { clip-path: inset(65% 0 5% 0); }
+      80% { clip-path: inset(85% 0 5% 0); }
+      100% { clip-path: inset(45% 0 45% 0); }
+    }
+
+    .glitch-hover:hover {
+      animation: glitch 0.2s cubic-bezier(.25, .46, .45, .94) both infinite;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-3px, 3px); }
+      40% { transform: translate(-3px, -3px); }
+      60% { transform: translate(3px, 3px); }
+      80% { transform: translate(3px, -3px); }
+      100% { transform: translate(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+<div class="scanline"></div>
+<!-- BEGIN: MainHeader -->
+<header class="border-b border-neon-green/30 bg-cyber-black/80 sticky top-0 z-50 backdrop-blur-sm" data-purpose="site-header">
+<div class="container mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center space-x-2">
+<span class="text-neon-green text-2xl font-black font-orbitron tracking-tighter glow-green flicker-green">NEURAL_OVERRIDE</span>
+</div>
+<!-- BEGIN: TerminalNavigation -->
+<nav class="hidden md:block" data-purpose="terminal-navigation">
+<ul class="flex space-x-8 font-mono text-sm">
+<li>
+<a class="text-neon-green hover:text-white transition-colors flex items-center glitch-hover-effect" data-text="[01] LOGS" href="#">
+<span class="mr-2">[01]</span> LOGS
+            </a>
+</li>
+<li>
+<a class="text-neon-green/70 hover:text-neon-green transition-colors flex items-center glitch-hover-effect" data-text="[02] ARCHIVE" href="#">
+<span class="mr-2">[02]</span> ARCHIVE
+            </a>
+</li>
+<li>
+<a class="text-neon-green/70 hover:text-neon-green transition-colors flex items-center glitch-hover-effect" data-text="[03] SOURCE_CODE" href="#">
+<span class="mr-2">[03]</span> SOURCE_CODE
+            </a>
+</li>
+<li>
+<a class="text-neon-green/70 hover:text-neon-green transition-colors flex items-center glitch-hover-effect" data-text="[04] ENCRYPTED_CONTACT" href="#">
+<span class="mr-2">[04]</span> ENCRYPTED_CONTACT
+            </a>
+</li>
+</ul>
+</nav>
+<!-- END: TerminalNavigation -->
+<div class="md:hidden">
+<button class="text-neon-green">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<section class="relative h-[60vh] flex items-center justify-center overflow-hidden border-b border-deep-purple/20" data-purpose="hero-banner">
+<!-- Decorative Circuit Elements -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<svg height="100%" width="100%">
+<path d="M0 100 L100 100 L150 150 L300 150" fill="none" stroke="#bc13fe" stroke-width="2"></path>
+<path d="M1000 0 L1000 200 L900 300" fill="none" stroke="#39ff14" stroke-width="2"></path>
+<circle cx="300" cy="150" fill="#bc13fe" r="4"></circle>
+<circle cx="900" cy="300" fill="#39ff14" r="4"></circle>
+</svg>
+</div>
+<div class="text-center z-10 px-4">
+<h1 class="text-5xl md:text-8xl font-black font-orbitron tracking-widest text-white mb-4 uppercase leading-none">
+        Infiltration <span class="text-deep-purple glow-purple flicker-purple">Successful</span>
+</h1>
+<p class="text-neon-green font-mono text-lg md:text-xl tracking-widest animate-pulse">
+        &gt; INITIALIZING NEURAL UPLINK... OK
+      </p>
+<div class="mt-10">
+<button class="px-8 py-3 bg-transparent border-2 border-neon-green text-neon-green font-bold font-mono hover:bg-neon-green hover:text-cyber-black transition-all shadow-neon-green glitch-hover">
+          ACCESS_MAINFRAME
+        </button>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: MainContentGrid -->
+<main class="container mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-4 gap-12" data-purpose="main-layout">
+<!-- BEGIN: LatestUplinks -->
+<section class="lg:col-span-3 space-y-12" data-purpose="blog-posts">
+<div class="flex items-center space-x-4 mb-8">
+<h2 class="text-3xl font-orbitron font-bold text-white border-l-4 border-neon-green pl-4 flicker-green">LATEST_UPLINKS</h2>
+<div class="flex-grow h-px bg-neon-green/20"></div>
+</div>
+<!-- Post 1 -->
+<article class="group bg-cyber-gray p-6 border-l-2 border-transparent hover:border-deep-purple transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 text-xs font-mono text-deep-purple opacity-50">STAMP: 2024.10.21.0400</div>
+<div class="flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-1/3 aspect-video bg-black/40 overflow-hidden terminal-border">
+<img alt="Post thumbnail" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-60 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBClM1Mo4gg2u8s2I2L6O32tqX-agXJN4-RsVLobojdqjWQsep7l6Gnr0jW-by9-cETrAxuNq3KrCPK2frPSkdXiiH_L5ydZ1YoDVbvcV-yu5O4501eXD9vhXsSTJWnvrD4nJcAoEXvo26KED5V8molo8FTP-QOQPi9jrtmWxiSjFzLfgags_1J8-s7ej8iP8IrstnXjOnrNACr7-E7q1lGjOy9jbCCsD8XtBXfY6mzqthi2EX3LAyNDTSNCWznhKenWKODy-DwqUg"/>
+</div>
+<div class="w-full md:w-2/3">
+<h3 class="text-2xl font-bold text-neon-green mb-3 group-hover:text-white transition-colors">Bypassing the BIOS of the Soul</h3>
+<p class="text-gray-400 font-mono text-sm leading-relaxed mb-4">
+              Exploring the philosophical implications of neuro-interfacing in the 2070s. How much of our consciousness remains organic when 80% of our cognitive processing happens in the cloud?
+            </p>
+<a class="text-deep-purple font-bold text-sm hover:underline flex items-center group glitch-hover-effect" data-text="READ_MORE -&gt;" href="#">
+              READ_MORE <span class="ml-2 group-hover:translate-x-1 transition-transform">-&gt;</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Post 2 -->
+<article class="group bg-cyber-gray p-6 border-l-2 border-transparent hover:border-neon-green transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 text-xs font-mono text-neon-green opacity-50">STAMP: 2024.10.18.2230</div>
+<div class="flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-1/3 aspect-video bg-black/40 overflow-hidden terminal-border">
+<img alt="Post thumbnail" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-60 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4NY_17qEEZZ5HOuExtB79HgGj-ExVxADGKFLi-TvAJxR6pYF7BPsw9d0NQos9DAWVJmeM72vjhiC4mSHNdwCTwxe1dxzzXJjMlkV338-criLQax534JtpxjBjprtMyW0PZOHeD68g8R1QJaxKiRI6DywWvTXkKKx2rQCzmYALEKCGHMokzirkb5aR6FteWm6UvTq7Gkp0YtJQAGxt-QIqgoXI_3-X_xUNTcleixDEXz3Q1sviSByiRuTWf7ut4mMb3V1Sonw3Djk"/>
+</div>
+<div class="w-full md:w-2/3">
+<h3 class="text-2xl font-bold text-neon-green mb-3 group-hover:text-white transition-colors">Zero-Day Vulnerabilities in Human Augments</h3>
+<p class="text-gray-400 font-mono text-sm leading-relaxed mb-4">
+              New exploits found in the V4.2 ocular implants. A technical deep-dive into how hackers are injecting visual artifacts into the retinal stream without triggering the security core.
+            </p>
+<a class="text-deep-purple font-bold text-sm hover:underline flex items-center group glitch-hover-effect" data-text="READ_MORE -&gt;" href="#">
+              READ_MORE <span class="ml-2 group-hover:translate-x-1 transition-transform">-&gt;</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Pagination/Load More -->
+<div class="flex justify-center pt-8">
+<button class="px-6 py-2 border border-neon-green/50 text-neon-green font-mono text-sm hover:bg-neon-green/10 transition-colors glitch-hover">
+          [ LOAD_MORE_DATA ]
+        </button>
+</div>
+</section>
+<!-- END: LatestUplinks -->
+<!-- BEGIN: SystemStatusSidebar -->
+<aside class="space-y-8" data-purpose="sidebar">
+<div class="terminal-border bg-cyber-gray/30 p-4 font-mono text-xs">
+<h3 class="text-deep-purple font-bold mb-4 flex items-center flicker-purple">
+<span class="w-2 h-2 bg-deep-purple rounded-full mr-2 animate-pulse"></span>
+          SYSTEM_STATUS
+        </h3>
+<ul class="space-y-3">
+<li class="flex justify-between">
+<span class="text-gray-500">UPLINK_STRENGTH:</span>
+<span class="text-neon-green">98.4%</span>
+</li>
+<li class="flex justify-between">
+<span class="text-gray-500">CORE_TEMP:</span>
+<span class="text-neon-green">42°C</span>
+</li>
+<li class="flex justify-between">
+<span class="text-gray-500">SECURITY_LVL:</span>
+<span class="text-deep-purple font-bold">ALPHA</span>
+</li>
+<li class="flex justify-between">
+<span class="text-gray-500">ACTIVE_NODES:</span>
+<span class="text-neon-green">1,024</span>
+</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-neon-green/20">
+<p class="text-[10px] text-gray-500 mb-2 uppercase">Encryption Key</p>
+<div class="bg-black p-2 break-all text-neon-green/50">
+            0x4F92A...BC92E1
+          </div>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="text-sm font-bold text-white uppercase tracking-widest font-orbitron flicker-green">Current Protocols</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-cyber-gray text-[10px] font-mono border border-neon-green/30 text-neon-green hover:text-white hover:border-neon-green transition-colors cursor-default">#HACKING</span>
+<span class="px-2 py-1 bg-cyber-gray text-[10px] font-mono border border-neon-green/30 text-neon-green hover:text-white hover:border-neon-green transition-colors cursor-default">#NETRUNNING</span>
+<span class="px-2 py-1 bg-cyber-gray text-[10px] font-mono border border-neon-green/30 text-neon-green hover:text-white hover:border-neon-green transition-colors cursor-default">#CYBERWARE</span>
+<span class="px-2 py-1 bg-cyber-gray text-[10px] font-mono border border-neon-green/30 text-neon-green hover:text-white hover:border-neon-green transition-colors cursor-default">#DARK_WEB</span>
+<span class="px-2 py-1 bg-cyber-gray text-[10px] font-mono border border-neon-green/30 text-neon-green hover:text-white hover:border-neon-green transition-colors cursor-default">#RECOGNITION</span>
+</div>
+</div>
+<!-- Newsletter/Alerts -->
+<div class="bg-deep-purple/10 border border-deep-purple/40 p-6">
+<h3 class="text-white font-bold mb-2 font-orbitron text-sm flicker-purple">SUBSCRIBE_TO_LEAKS</h3>
+<p class="text-xs text-gray-400 mb-4 font-mono">Input your comms address for encrypted updates.</p>
+<form class="space-y-3">
+<input class="w-full bg-black border border-deep-purple/50 text-deep-purple text-xs font-mono focus:ring-deep-purple focus:border-deep-purple p-2" placeholder="USER@TERMINAL.IO" type="email"/>
+<button class="w-full py-2 bg-deep-purple text-white font-bold font-mono text-xs hover:bg-deep-purple/80 transition-all shadow-neon-purple glitch-hover">ENROLL_NODE</button>
+</form>
+</div>
+</aside>
+<!-- END: SystemStatusSidebar -->
+</main>
+<!-- END: MainContentGrid -->
+<!-- BEGIN: Footer -->
+<footer class="border-t border-neon-green/20 py-12 bg-cyber-black" data-purpose="site-footer">
+<div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="font-mono text-[10px] text-gray-600">
+<p>© 2024 NEURAL_OVERRIDE. ALL RIGHTS RESERVED.</p>
+<p>CONSTRUCTED IN THE SHADOWS OF THE GRID.</p>
+</div>
+<div class="flex space-x-6">
+<a class="text-neon-green hover:glow-green transition-all glitch-hover-effect" data-text="GitHub" href="#">
+<span class="sr-only">GitHub</span>
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+</a>
+<a class="text-neon-green hover:glow-green transition-all glitch-hover-effect" data-text="X" href="#">
+<span class="sr-only">X</span>
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+</a>
+</div>
+<div class="font-mono text-[10px] text-neon-green/40">
+        STATUS: CONNECTED // IP: 192.XXX.XXX.XXX
+      </div>
+</div>
+</footer>
+<!-- END: Footer -->
+<!-- BEGIN: CanvasBackdrop -->
+<canvas class="fixed inset-0 -z-10 opacity-30 pointer-events-none" data-purpose="background-animation" id="glitch-canvas"></canvas>
+<!-- END: CanvasBackdrop -->
+<script data-purpose="canvas-animation">
+    const canvas = document.getElementById('glitch-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function draw() {
+      // Very occasional glitch lines
+      if (Math.random() > 0.95) {
+        ctx.fillStyle = Math.random() > 0.5 ? '#39ff1411' : '#bc13fe11';
+        ctx.fillRect(0, Math.random() * height, width, Math.random() * 5);
+      }
+      
+      // Clear slightly to create trail effect
+      ctx.fillStyle = 'rgba(26, 26, 26, 0.1)';
+      ctx.fillRect(0, 0, width, height);
+      
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  </script>
+</body></html>

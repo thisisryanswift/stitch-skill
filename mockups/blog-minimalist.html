@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Developer Portfolio | Minimalist Blog</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for Monospace font priority -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+<!-- Custom Typography Styles -->
+<style data-purpose="typography">
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+    
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Custom scrollbar for technical look */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ffffff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #000000;
+    }
+  </style>
+</head>
+<body class="bg-white text-black antialiased selection:bg-black selection:text-white">
+<!-- BEGIN: MainHeader -->
+<header class="max-w-4xl mx-auto px-6 py-12 flex justify-between items-center border-b border-black">
+<div class="font-bold text-xl tracking-tighter" data-purpose="site-logo">
+<a href="/">DEV_ROOT</a>
+</div>
+<nav data-purpose="primary-navigation">
+<ul class="flex space-x-8 text-sm uppercase font-bold tracking-widest">
+<li><a class="hover:underline underline-offset-4" href="#">Home</a></li>
+<li><a class="hover:underline underline-offset-4" href="#">Posts</a></li>
+<li><a class="hover:underline underline-offset-4" href="#">Projects</a></li>
+<li><a class="hover:underline underline-offset-4" href="#">About</a></li>
+</ul>
+</nav>
+</header>
+<!-- END: MainHeader -->
+<main class="max-w-4xl mx-auto px-6">
+<!-- BEGIN: HeroSection -->
+<section class="py-24 border-b border-black" data-purpose="hero">
+<h1 class="text-4xl md:text-6xl font-bold leading-none mb-8 tracking-tighter">
+        BUILDING SYSTEMS,<br/>SHARING KNOWLEDGE.
+      </h1>
+<p class="text-lg max-w-2xl leading-relaxed">
+        Software Engineer specializing in backend architecture and distributed systems. 
+        Currently exploring Rust, performance optimization, and the philosophy of clean code.
+      </p>
+<div class="mt-8">
+<span class="inline-block px-4 py-2 border border-black hover:bg-black hover:text-white transition-colors cursor-pointer text-sm font-bold">
+          CONTACT_ME
+        </span>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: BlogSection -->
+<section class="py-16 border-b border-black" data-purpose="blog-preview">
+<div class="flex justify-between items-end mb-12">
+<h2 class="text-2xl font-bold uppercase tracking-widest">Latest Posts</h2>
+<a class="text-xs hover:underline" href="#">VIEW_ALL_POSTS -&gt;</a>
+</div>
+<div class="space-y-12">
+<!-- Post 1 -->
+<article class="group cursor-pointer">
+<div class="flex flex-col md:flex-row md:items-baseline justify-between">
+<h3 class="text-xl font-bold group-hover:underline underline-offset-4">Memory Safety in Systems Programming</h3>
+<span class="text-sm text-gray-500 font-mono">2023.10.24</span>
+</div>
+<p class="mt-2 text-sm text-gray-600 max-w-xl">An in-depth look at how different languages handle memory allocation and the evolution of the borrow checker.</p>
+</article>
+<!-- Post 2 -->
+<article class="group cursor-pointer">
+<div class="flex flex-col md:flex-row md:items-baseline justify-between">
+<h3 class="text-xl font-bold group-hover:underline underline-offset-4">The Case for Minimalist CSS</h3>
+<span class="text-sm text-gray-500 font-mono">2023.09.12</span>
+</div>
+<p class="mt-2 text-sm text-gray-600 max-w-xl">Why constraints and utility-first frameworks lead to better maintainability and faster delivery.</p>
+</article>
+<!-- Post 3 -->
+<article class="group cursor-pointer">
+<div class="flex flex-col md:flex-row md:items-baseline justify-between">
+<h3 class="text-xl font-bold group-hover:underline underline-offset-4">Distributed Consensus Protocols</h3>
+<span class="text-sm text-gray-500 font-mono">2023.08.05</span>
+</div>
+<p class="mt-2 text-sm text-gray-600 max-w-xl">Breaking down Paxos and Raft for modern cloud-native infrastructure.</p>
+</article>
+</div>
+</section>
+<!-- END: BlogSection -->
+<!-- BEGIN: ProjectsSection -->
+<section class="py-16" data-purpose="projects-preview">
+<h2 class="text-2xl font-bold uppercase tracking-widest mb-12">Active Project</h2>
+<div class="bg-zinc-50 border border-black p-6 md:p-8" data-purpose="code-snippet-card">
+<div class="flex items-center space-x-2 mb-4">
+<div class="w-3 h-3 bg-black rounded-full"></div>
+<span class="text-xs font-bold tracking-widest">CORE_ENGINE.RS</span>
+</div>
+<!-- Code snippet showcasing technical aesthetic -->
+<pre class="overflow-x-auto text-sm leading-relaxed" style="font-family: inherit;"><code class="text-black">
+<span class="opacity-50">// Initialize the concurrent event loop</span>
+<span class="font-bold">pub fn</span> <span class="text-blue-700">initialize_runtime</span>(config: <span class="italic">Config</span>) -&gt; <span class="italic">Result</span>&lt;(), <span class="italic">Error</span>&gt; {
+    <span class="font-bold">let</span> worker_pool = <span class="italic">Pool</span>::<span class="text-blue-700">new</span>(config.threads)?;
+    
+    <span class="font-bold">for</span> id <span class="font-bold">in</span> 0..config.threads {
+        worker_pool.<span class="text-blue-700">spawn</span>(<span class="font-bold">move</span> || {
+            <span class="italic">println!</span>(<span class="text-green-700">"Worker thread [{}] online"</span>, id);
+            <span class="text-blue-700">listen_and_serve</span>(id);
+        });
+    }
+    
+    <span class="italic">Ok</span>(())
+}
+</code>
+        </pre>
+<div class="mt-8 pt-6 border-t border-black/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h4 class="font-bold">FluxEngine v0.4.2</h4>
+<p class="text-xs text-gray-500">A high-throughput asynchronous event processor.</p>
+</div>
+<a class="text-xs bg-black text-white px-4 py-2 hover:opacity-80 transition-opacity" href="#">GITHUB_REPO</a>
+</div>
+</div>
+</section>
+<!-- END: ProjectsSection -->
+</main>
+<!-- BEGIN: Footer -->
+<footer class="max-w-4xl mx-auto px-6 py-12 mt-12 border-t border-black flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase font-bold text-gray-500">
+<div data-purpose="copyright">
+      © 2023 ALL RIGHTS RESERVED
+    </div>
+<div class="flex space-x-8 mt-4 md:mt-0" data-purpose="social-links">
+<a class="hover:text-black transition-colors" href="#">Github</a>
+<a class="hover:text-black transition-colors" href="#">Twitter</a>
+<a class="hover:text-black transition-colors" href="#">LinkedIn</a>
+<a class="hover:text-black transition-colors" href="#">RSS</a>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>

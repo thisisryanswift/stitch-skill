@@ -1,0 +1,4 @@
+#!/bin/bash
+# Local Stitch SDK Helper
+# This script runs the stitch bridge with the correct project-level dependencies.
+npx tsx .agents/skills/stitch/scripts/stitch.ts "$@"

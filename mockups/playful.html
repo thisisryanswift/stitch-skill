@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee2b8c",
+                        "background-light": "#fcf8fa",
+                        "background-dark": "#221019",
+                        "mint": "#e6f9f5",
+                        "soft-pink": "#fceef5",
+                        "lilac": "#f3eefc",
+                        "accent-mint": "#4ade80",
+                        "accent-lilac": "#a78bfa"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.75rem",
+                        "lg": "1.25rem",
+                        "xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 py-4 md:px-20 lg:px-40">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-primary/20 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">palette</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-extrabold leading-tight tracking-tight">CreativeSoul</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors" href="#">Adventures</a>
+<a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors" href="#">Musings</a>
+<a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-slate-600 dark:text-slate-400 text-sm font-semibold hover:text-primary transition-colors" href="#">About</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full bg-primary/5 border border-primary/10">
+<div class="text-primary/60 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 h-full placeholder:text-primary/40 px-3 text-sm font-medium" placeholder="Search my world..." value=""/>
+</div>
+</label>
+<div class="bg-primary/20 bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Portrait of a smiling creative woman with colorful accessories" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQII_kXm0gv_eFS9J9fLuKJEMXryUqJPVyozM35JrNN79ZMft2Lxxcuwc-IxA0tDIdw9WuRwjIqrzXyOAfXrupOGoApYVzs0TB_KACA2yCeSXahb2BCWPRRi3dMUT4z-u4JU7C_-dM6hdosJH25966FreazXKccl_fP1mJpgHyXCBcRhoueHFqiTQ_0VRJzs89wu45hxYFVLpTM0b2xw68XI_aXiUxowa_lc6mab8x5Vl3CfKdDD87gY4oyB9jzlMmcWbxphoigYQ");'></div>
+</div>
+</header>
+<main class="flex-1 px-6 md:px-20 lg:px-40 py-10">
+<section class="bg-soft-pink dark:bg-primary/10 rounded-xl p-8 md:p-12 mb-12 flex flex-col md:flex-row items-center gap-10">
+<div class="w-full md:w-1/2 aspect-square max-w-[400px] bg-white/50 dark:bg-white/5 rounded-xl overflow-hidden flex items-center justify-center relative">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent-lilac/20"></div>
+<img class="w-full h-full object-cover mix-blend-multiply opacity-80" data-alt="Abstract colorful pastel digital illustration with floating shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvjbO2SIzb_dhzkmftOfXqUOJds7ej26xXJzN7O4icVKG5CywZvxASdmw5IfBjnJ-e14r1ZynTSHCzoHLNdSLzjScWD8E4kUH8VvD3X5_o_4OCp6o44GIHpkMu9d2tfq9i6mFj6gkcnVqkGiiPxVM-0xcU3C4TUQR3HdRzMSyESmopohWQ_dYojrQfVFga4yPiGlRiabRXAZLozlZjHlog3qwXfo6VnyenK-9nOP_aXWJfmOQYrXZPmyJA3dVAM5pxUjt-lrM4qto"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-8xl">🎨</span>
+</div>
+</div>
+<div class="flex flex-col gap-6 md:w-1/2">
+<div class="flex flex-col gap-3">
+<span class="px-4 py-1 bg-primary text-white text-xs font-bold rounded-full w-fit uppercase tracking-widest">Welcome Home</span>
+<h1 class="text-slate-900 dark:text-slate-100 text-4xl md:text-6xl font-black leading-tight">
+                                Hey there, I'm <span class="text-primary">Alex!</span> 👋
+                            </h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed max-w-md font-medium">
+                                Welcome to my colorful corner of the internet where I share my creative journey, mindful moments, and everything in between.
+                            </p>
+</div>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary hover:scale-105 transition-transform text-white px-8 py-4 rounded-xl font-bold text-base shadow-lg shadow-primary/30">
+                                Explore My World
+                            </button>
+<button class="bg-white dark:bg-white/10 text-primary border-2 border-primary/20 px-8 py-4 rounded-xl font-bold text-base hover:bg-primary/5 transition-colors">
+                                Say Hello!
+                            </button>
+</div>
+</div>
+</section>
+<section class="mb-16">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-slate-900 dark:text-slate-100 text-2xl md:text-3xl font-extrabold flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">auto_awesome</span>
+                            Latest Adventures
+                        </h2>
+<a class="text-primary font-bold text-sm hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full overflow-hidden mb-4 border-4 border-white dark:border-slate-800 shadow-xl group-hover:scale-95 transition-transform duration-500">
+<img class="w-full h-full object-cover" data-alt="Scenic landscape of lavender fields at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWRSWtS9M_2NE58FYcoM8C8jowX9juLXpm-Ir8lO4FplLMFbb-rR4D1l4SstyR1vJnId5xQN5-oidb0yDGk1Wmwzywk_Zf6bd7Kr0Uv75PALY4cQ9PX2rtRi9U7wLqdFpbfnZ2wtJjmHtiX4j5Fw-D5nhyPfxM6sfxgZfLtin30-JXRrflZjoDEFg7nRTilkSmUdiYkClDiKs9WEnQkIhYxwHkRwfZ7fOvnV4i6OoG1udsfNNm0NhGEw6QSdlBsI9zXgZstwEOgFI"/>
+</div>
+<div class="text-center">
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold">Lavender Dreams</p>
+<p class="text-primary/70 text-sm font-semibold">Travel • 2 days ago</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full overflow-hidden mb-4 border-4 border-white dark:border-slate-800 shadow-xl group-hover:scale-95 transition-transform duration-500">
+<img class="w-full h-full object-cover" data-alt="Close up of handmade ceramic mugs and coffee" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7J5PE8ckg7m2-gZXCIx0DA-B68o5-R8DUTE0uESWQ__4McVG649s7TwuRU6HHaw7Swgt8gWsRpRODbMc_KrUCil6HcfWg7qI3fpSCJqe2-4OjaoJuca3HaqXGcr9APeQSQjsXr4N2FjFWxCAvkTs1LU0bm_i2DnE6GQNPQFN_AiBUuWP2mZjC2Gm3TG7P3R2DUau1pDFYrXkDw7Z5H5dknob69MmdJ6VfEFJu2XCY2xguRRN5G_Kx5fSCW5HtgKXTEh2wfUAsLHc"/>
+</div>
+<div class="text-center">
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold">Clay &amp; Coffee</p>
+<p class="text-accent-lilac text-sm font-semibold">Hobbies • 1 week ago</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full overflow-hidden mb-4 border-4 border-white dark:border-slate-800 shadow-xl group-hover:scale-95 transition-transform duration-500">
+<img class="w-full h-full object-cover" data-alt="Bright spring flowers in pastel colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbE3EgCFTbtLXDCU4qwidcITfjRwegG9yDF7mWm6f-esJnzmxDOkT4BJ-HVJX42XjALUafp1pWENDcX9yj2O0rgeHHns-_iwtMDH1RT310FPcC170fcwlVKuItHZEz1lE4_DYI6l2MuZzs2OQhG0xNiVQtbm2A1Y2kRx2GKScFWJc6yLIWJNrGxBVjDvo3YtVOMBJvPENYQbZwKb5e8Ne971gqSAwb4T6db1sAmshddPyY36yTJzPlzWgg9xqEnJfd4yNJbS7wy40"/>
+</div>
+<div class="text-center">
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold">Petals &amp; Pastels</p>
+<p class="text-accent-mint text-sm font-semibold">Lifestyle • 2 weeks ago</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-full overflow-hidden mb-4 border-4 border-white dark:border-slate-800 shadow-xl group-hover:scale-95 transition-transform duration-500">
+<img class="w-full h-full object-cover" data-alt="Person painting on a canvas outdoors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ6g8PvjL1UicWl5n-pGSRPHzE1uASPerbw1Fpx8zGBcHzAGRu2pTb9sFDDYXP5c3d4RQVocp1JuRYyQsg4zWW03vFp9jtp1lICkKWbbaVUEJut9-P_osz4VYbHtZL2p9imiuCTAK2sRIQe-H0_PxWc3q8PcE8GXzJCs99rL9A2r0jCLv0_GmN1jqOUwK_TPKbOoouIM9pFc-pV7XlX4jO0v3-3HUwgzFSTLWBizuwwX2w_LEQ3gi9nHXDvkHmo9y5GUQFubSEAmQ"/>
+</div>
+<div class="text-center">
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold">Nature's Canvas</p>
+<p class="text-primary/70 text-sm font-semibold">Art • 1 month ago</p>
+</div>
+</div>
+</div>
+</section>
+<section class="mb-16">
+<div class="flex flex-col lg:flex-row gap-12">
+<div class="lg:w-2/3">
+<h2 class="text-slate-900 dark:text-slate-100 text-2xl md:text-3xl font-extrabold mb-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">menu_book</span>
+                                Mindful Musings
+                            </h2>
+<div class="flex flex-col gap-6">
+<article class="flex flex-col sm:flex-row gap-6 p-6 rounded-xl bg-mint/50 dark:bg-mint/5 border border-primary/5 hover:border-primary/20 transition-all cursor-pointer group">
+<div class="w-full sm:w-48 h-48 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Cozy workspace with a laptop and a notebook" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBkTD2SSE67lcW4IfPUWABvMO4Cb_ayVVxfsDzOauuWY8pjgyMmQ0caDXt3dTQCYXSesUVWHeOv4XpMEfLzh8An7txfRU1GG-Zdqw-EsOPyV5hB97gSwo62__a_LhKn_k141UAjGTip_Miiwx-13w2qntzVBUC_w1p8Lt2Va4mbOg_s8kcc-2CfDkxZPXF_hCbgjOK5cggqLSW5ptpkC6drZD5po0HVGJuU9nzb6ZbWhI7spL-GW55JFZX1tXye07ZT-ewaMUO66U"/>
+</div>
+<div class="flex flex-col justify-center gap-3">
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-accent-mint/20 text-accent-mint text-[10px] font-bold rounded-full uppercase tracking-tighter">Mindfulness</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded-full uppercase tracking-tighter">Productivity</span>
+</div>
+<h3 class="text-xl font-extrabold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors">Finding stillness in the morning rush</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-2">How 10 minutes of intentional breathing transformed my daily routine and improved my focus...</p>
+<p class="text-slate-400 text-[12px] font-medium">May 12 • 5 min read</p>
+</div>
+</article>
+<article class="flex flex-col sm:flex-row gap-6 p-6 rounded-xl bg-lilac/50 dark:bg-accent-lilac/5 border border-primary/5 hover:border-primary/20 transition-all cursor-pointer group">
+<div class="w-full sm:w-48 h-48 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of art supplies and paint brushes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhkKV6HKBGpsC7r5VGIBmm5kieoUuDwRaCKnsHdRpVMQAnHH9pRFBqqrxJNlsdXXPbS4YHm3WMsAIUAE_DQ4zmRvExserqvGxry2VLr4gL3NvRBiH03eyH5bqfO5EIlP5T_BvpbOLPNzKsFaITt9pcn6Mo909sx2gEAHRLlHERA8f8_YSaEY5XbPExNlBAV5uY3CH-kQO2SaMvffMi4ptiLhhZ6PMi_j6mIVp8cO6s4UFGGk-WKLEZKg1BEgArnsmLsz9Bs96Enzw"/>
+</div>
+<div class="flex flex-col justify-center gap-3">
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-accent-lilac/20 text-accent-lilac text-[10px] font-bold rounded-full uppercase tracking-tighter">Art Therapy</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded-full uppercase tracking-tighter">Creative Life</span>
+</div>
+<h3 class="text-xl font-extrabold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors">Why making "bad" art is actually good for you</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-2">Embracing the messy process of creation without worrying about the final outcome helped me rediscover joy...</p>
+<p class="text-slate-400 text-[12px] font-medium">May 08 • 8 min read</p>
+</div>
+</article>
+<article class="flex flex-col sm:flex-row gap-6 p-6 rounded-xl bg-soft-pink dark:bg-primary/5 border border-primary/5 hover:border-primary/20 transition-all cursor-pointer group">
+<div class="w-full sm:w-48 h-48 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A shelf full of colorful books in a cozy room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLz7MAnxoEILquFgw2eP4_-OhbxtIxuB-6cb2fTiQQaHorCeKSMudiGF07VcRdz1ibp-eSSTm6YNQlaHYke1OYgICqoh9B_eh_xAlnavzg7I7ist9aRqk84RVmwr1zrHcPtXlV06Db209r7XzuTZKz74wvbyiUIEjhFwDtNtOpjpcub1Ug8CIxRYzHT8vHL5MW64jAbg9_ankv5WEogOcXyjZTehsSDsh4_LvlX6XXfs6nIQRSqBVQ4JvXTaG_e4SUGUeT2934_x8"/>
+</div>
+<div class="flex flex-col justify-center gap-3">
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/20 text-primary text-[10px] font-bold rounded-full uppercase tracking-tighter">Reading</span>
+<span class="px-3 py-1 bg-accent-mint/20 text-accent-mint text-[10px] font-bold rounded-full uppercase tracking-tighter">Inspiration</span>
+</div>
+<h3 class="text-xl font-extrabold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors">May Reading List: Colors of the month</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-2">Dive into these five books that sparked my imagination and painted my thoughts in new shades...</p>
+<p class="text-slate-400 text-[12px] font-medium">May 01 • 4 min read</p>
+</div>
+</article>
+</div>
+</div>
+<div class="lg:w-1/3">
+<div class="bg-primary rounded-xl p-8 text-white relative overflow-hidden flex flex-col gap-6 sticky top-8">
+<div class="absolute -top-10 -right-10 size-40 bg-white/10 rounded-full blur-2xl"></div>
+<div class="absolute -bottom-10 -left-10 size-40 bg-white/10 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex flex-col gap-2">
+<span class="material-symbols-outlined text-4xl">mark_email_unread</span>
+<h3 class="text-2xl font-black">Join the Spark!</h3>
+<p class="text-white/80 font-medium">Get a weekly dose of creative magic, mindful tips, and behind-the-scenes updates delivered to your inbox.</p>
+</div>
+<div class="relative z-10 flex flex-col gap-4">
+<input class="w-full bg-white/10 border-white/20 rounded-xl px-4 py-3 placeholder:text-white/50 text-white focus:ring-0 focus:border-white/40" placeholder="Your name" type="text"/>
+<input class="w-full bg-white/10 border-white/20 rounded-xl px-4 py-3 placeholder:text-white/50 text-white focus:ring-0 focus:border-white/40" placeholder="hello@example.com" type="email"/>
+<button class="w-full bg-white text-primary font-black py-4 rounded-xl hover:bg-slate-100 transition-colors shadow-lg">
+                                        Subscribe Now ✨
+                                    </button>
+</div>
+<p class="relative z-10 text-[10px] text-white/60 text-center font-bold italic">No spam, just pure sparkles. Unsubscribe anytime!</p>
+</div>
+</div>
+</div>
+</section>
+<footer class="pt-16 pb-8 border-t border-primary/10">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-6 bg-primary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-primary">palette</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-extrabold">CreativeSoul</h2>
+</div>
+<div class="flex gap-6">
+<a class="size-10 rounded-full bg-primary/5 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">camera</span>
+</a>
+<a class="size-10 rounded-full bg-primary/5 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+<a class="size-10 rounded-full bg-primary/5 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">video_library</span>
+</a>
+</div>
+<p class="text-slate-400 text-sm font-medium">© 2024 Alex Creative. All rights reserved.</p>
+</div>
+</footer>
+</main>
+</div>
+</div>
+</body></html>

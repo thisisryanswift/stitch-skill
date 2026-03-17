@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cyber-Log // Neural Interface</title>
+<!-- BEGIN: External Resources -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500;700&amp;family=Orbitron:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- END: External Resources -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cyber-black': '#121212',
+            'neon-green': '#39FF14',
+            'neon-purple': '#BC13FE',
+          },
+          fontFamily: {
+            mono: ['"Fira Code"', 'monospace'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styling -->
+<style data-purpose="global-layout">
+    body {
+      background-color: #121212;
+      color: #e2e8f0;
+      font-family: 'Fira Code', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Scanline effect */
+    body::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+      z-index: 1000;
+      background-size: 100% 2px, 3px 100%;
+      pointer-events: none;
+    }
+
+    .glow-green {
+      text-shadow: 0 0 5px #39FF14, 0 0 10px #39FF14;
+    }
+
+    .glow-purple {
+      text-shadow: 0 0 5px #BC13FE, 0 0 10px #BC13FE;
+    }
+
+    .border-glow-green {
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.3), inset 0 0 5px rgba(57, 255, 20, 0.2);
+      border: 1px solid #39FF14;
+    }
+
+    .border-glow-purple {
+      box-shadow: 0 0 10px rgba(188, 19, 254, 0.3), inset 0 0 5px rgba(188, 19, 254, 0.2);
+      border: 1px solid #BC13FE;
+    }
+  </style>
+<style data-purpose="animations">
+    @keyframes glitch {
+      0% { transform: translate(0) }
+      20% { transform: translate(-2px, 2px) }
+      40% { transform: translate(-2px, -2px) }
+      60% { transform: translate(2px, 2px) }
+      80% { transform: translate(2px, -2px) }
+      100% { transform: translate(0) }
+    }
+
+    .glitch-text:hover {
+      animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+      color: #BC13FE;
+    }
+
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .status-dot {
+      animation: pulse-slow 2s infinite;
+    }
+
+    /* Cool New Animations */
+    @keyframes flicker {
+      0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% { opacity: 1; }
+      20%, 21.999%, 63%, 63.999%, 65%, 69.999% { opacity: 0.4; }
+    }
+
+    .flicker {
+      animation: flicker 4s linear infinite;
+    }
+
+    @keyframes glow-pulse-green {
+      0%, 100% { text-shadow: 0 0 5px #39FF14, 0 0 10px #39FF14; }
+      50% { text-shadow: 0 0 15px #39FF14, 0 0 30px #39FF14; }
+    }
+
+    .glow-pulse-green {
+      animation: glow-pulse-green 3s ease-in-out infinite;
+    }
+
+    @keyframes glow-pulse-purple {
+      0%, 100% { text-shadow: 0 0 5px #BC13FE, 0 0 10px #BC13FE; }
+      50% { text-shadow: 0 0 15px #BC13FE, 0 0 30px #BC13FE; }
+    }
+
+    .glow-pulse-purple {
+      animation: glow-pulse-purple 4s ease-in-out infinite;
+    }
+
+    @keyframes border-flow {
+      0% { border-image-source: linear-gradient(90deg, #39FF14, #BC13FE, #39FF14); }
+      50% { border-image-source: linear-gradient(90deg, #BC13FE, #39FF14, #BC13FE); }
+      100% { border-image-source: linear-gradient(90deg, #39FF14, #BC13FE, #39FF14); }
+    }
+
+    .animated-border {
+      border: 2px solid;
+      border-image-slice: 1;
+      animation: border-flow 5s linear infinite;
+    }
+
+    .nav-link:hover {
+      letter-spacing: 0.2em;
+      text-shadow: 0 0 8px currentColor;
+    }
+  </style>
+<!-- END: Custom Styling -->
+</head>
+<body class="min-h-screen">
+<!-- BEGIN: MainHeader -->
+<header class="border-b border-neon-purple/30 bg-cyber-black/80 backdrop-blur-md sticky top-0 z-50">
+<nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center" data-purpose="terminal-nav">
+<div class="flex items-center space-x-2">
+<div class="w-3 h-3 bg-neon-green rounded-full shadow-[0_0_8px_#39FF14]"></div>
+<span class="font-display font-black text-xl tracking-tighter text-white uppercase italic">
+          Node_<span class="text-neon-green">X7</span>
+</span>
+</div>
+<!-- Terminal Style Menu -->
+<div class="hidden md:flex space-x-8 text-xs tracking-widest uppercase font-bold">
+<a class="text-neon-green hover:glow-green transition-all" href="#">[ 01.Home ]</a>
+<a class="text-slate-400 hover:text-neon-purple transition-all" href="#">[ 02.Logs ]</a>
+<a class="text-slate-400 hover:text-neon-purple transition-all" href="#">[ 03.Hardware ]</a>
+<a class="text-slate-400 hover:text-neon-purple transition-all" href="#">[ 04.Network ]</a>
+</div>
+<div class="text-xs font-mono text-neon-purple/70">
+        SYS_VER: 2.0.4-STABLE
+      </div>
+</nav>
+</header>
+<!-- END: MainHeader -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- BEGIN: HeroSection -->
+<section class="lg:col-span-8 space-y-12" data-purpose="main-feed">
+<div class="relative overflow-hidden p-8 border-l-4 border-neon-green bg-gradient-to-r from-neon-green/10 to-transparent">
+<div class="absolute top-0 right-0 p-2 opacity-20">
+<svg fill="none" height="100" viewbox="0 0 100 100" width="100" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0H100V100H0V0ZM10 10V90H90V10H10Z" fill="#39FF14"></path>
+<rect fill="#39FF14" height="10" width="10" x="20" y="20"></rect>
+<rect fill="#39FF14" height="20" width="20" x="40" y="40"></rect>
+</svg>
+</div>
+<p class="text-neon-green font-mono text-sm mb-2 uppercase tracking-widest">&gt;&gt;&gt; Establishing Connection...</p>
+<h1 class="font-display text-5xl md:text-7xl font-black text-white leading-none uppercase mb-4 glitch-text cursor-default">
+            Neural <br/> <span class="text-transparent border-b-4 border-neon-purple" style="-webkit-text-stroke: 1px white;">Override</span>
+</h1>
+<p class="text-slate-400 max-w-lg font-mono text-sm leading-relaxed">
+            Documenting the convergence of silicon and soul. Weekly insights into low-level engineering, cybernetic theory, and dark-net protocols.
+          </p>
+</div>
+<!-- END: HeroSection -->
+<!-- BEGIN: RecentLogs -->
+<div class="space-y-6" data-purpose="content-cards">
+<div class="flex items-center space-x-4">
+<h2 class="font-display text-2xl font-bold uppercase tracking-tighter text-neon-purple">Recent_Logs</h2>
+<div class="h-[1px] flex-grow bg-neon-purple/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<article class="border-glow-green bg-cyber-black p-6 group cursor-pointer hover:bg-neon-green/5 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-mono text-neon-green px-2 py-1 border border-neon-green uppercase">Security</span>
+<span class="text-[10px] font-mono text-slate-500">2024.05.12</span>
+</div>
+<h3 class="text-xl font-bold mb-3 group-hover:text-neon-green transition-colors font-display">DECRYPTING QUANTUM PACKETS</h3>
+<p class="text-slate-400 text-sm mb-4 line-clamp-3">A deep dive into the latest vulnerabilities found in post-quantum cryptographic layers. Is our data truly safe?</p>
+<div class="flex items-center text-xs font-mono text-neon-green">
+<span>READ_MORE</span>
+<span class="ml-2">_</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="border-glow-purple bg-cyber-black p-6 group cursor-pointer hover:bg-neon-purple/5 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-mono text-neon-purple px-2 py-1 border border-neon-purple uppercase">Hardware</span>
+<span class="text-[10px] font-mono text-slate-500">2024.05.08</span>
+</div>
+<h3 class="text-xl font-bold mb-3 group-hover:text-neon-purple transition-colors font-display">DIY NEURAL LINK INTERFACE</h3>
+<p class="text-slate-400 text-sm mb-4 line-clamp-3">Building a low-latency BCI using off-the-shelf ESP32 components and open-source wetware drivers.</p>
+<div class="flex items-center text-xs font-mono text-neon-purple">
+<span>ACCESS_FILE</span>
+<span class="ml-2">_</span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="border-glow-purple bg-cyber-black p-6 group cursor-pointer hover:bg-neon-purple/5 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-[10px] font-mono text-neon-purple px-2 py-1 border border-neon-purple uppercase">Network</span>
+<span class="text-[10px] font-mono text-slate-500">2024.05.01</span>
+</div>
+<h3 class="text-xl font-bold mb-3 group-hover:text-neon-purple transition-colors font-display">THE DECENTRALIZED MESH</h3>
+<p class="text-slate-400 text-sm mb-4 line-clamp-3">Why local mesh networks are the only way to escape the corporate cloud oversight in 2025.</p>
+<div class="flex items-center text-xs font-mono text-neon-purple">
+<span>ACCESS_FILE</span>
+<span class="ml-2">_</span>
+</div>
+</article>
+</div>
+</div>
+<!-- END: RecentLogs -->
+</section>
+<!-- BEGIN: Sidebar -->
+<aside class="lg:col-span-4 space-y-8" data-purpose="sidebar">
+<!-- System Status Indicators -->
+<div class="border border-slate-800 p-6 bg-black/40" data-purpose="system-status">
+<h3 class="font-display text-sm font-bold mb-6 flex items-center">
+<span class="w-2 h-2 bg-neon-green mr-2"></span>
+            SYSTEM_STATUS
+          </h3>
+<div class="space-y-4 font-mono text-[11px] uppercase tracking-wider">
+<div class="flex justify-between items-center">
+<span class="text-slate-500">Core_Temp</span>
+<span class="text-neon-green">32°C [OPTIMAL]</span>
+</div>
+<div class="w-full bg-slate-900 h-1">
+<div class="bg-neon-green h-full" style="width: 32%"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-500">Uplink_Speed</span>
+<span class="text-neon-purple">1.2 GBPS</span>
+</div>
+<div class="w-full bg-slate-900 h-1">
+<div class="bg-neon-purple h-full" style="width: 85%"></div>
+</div>
+<div class="flex items-center space-x-2 pt-2">
+<span class="w-2 h-2 bg-neon-green rounded-full status-dot"></span>
+<span class="text-neon-green">VPN: ACTIVE_TUNNEL</span>
+</div>
+</div>
+</div>
+<!-- Newsletter Signup -->
+<div class="border-glow-green p-6 bg-cyber-black relative overflow-hidden" data-purpose="newsletter">
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<svg fill="none" height="80" stroke="#39FF14" stroke-width="1" viewbox="0 0 24 24" width="80">
+<path d="M12 2L2 7L12 12L22 7L12 2Z"></path>
+<path d="M2 17L12 22L22 17"></path>
+<path d="M2 12L12 17L22 12"></path>
+</svg>
+</div>
+<h3 class="font-display text-lg font-bold mb-2">NEURAL_SYNC</h3>
+<p class="text-xs text-slate-400 mb-6 font-mono">Join the collective. Get raw data dumps directly to your inbox.</p>
+<form class="space-y-4">
+<input class="w-full bg-transparent border-b border-slate-700 focus:border-neon-green text-neon-green text-xs font-mono placeholder:text-slate-700 outline-none py-2 px-1" placeholder="USER@PROTOCOL.HOST" type="email"/>
+<button class="w-full bg-neon-green text-black font-black font-display text-sm py-3 hover:bg-black hover:text-neon-green border border-neon-green transition-all uppercase tracking-tighter">
+              Initialize Sync
+            </button>
+</form>
+</div>
+<!-- Terminal Output Decoration -->
+<div class="font-mono text-[10px] text-slate-600 leading-tight">
+<p>&gt; Loading assets...</p>
+<p>&gt; Parsing metadata...</p>
+<p>&gt; Security handshake successful.</p>
+<p>&gt; Welcome, Anonymous_User_#4912</p>
+</div>
+</aside>
+<!-- END: Sidebar -->
+</div>
+</main>
+<!-- BEGIN: Footer -->
+<footer class="border-t border-slate-800 mt-20 py-8 bg-black/60">
+<div class="max-w-7xl mx-auto px-4 text-center">
+<div class="font-display text-xs tracking-[0.5em] text-slate-500 mb-4 uppercase">
+        End of Line // No Rights Reserved
+      </div>
+<div class="flex justify-center space-x-6">
+<a class="text-slate-500 hover:text-neon-green transition-colors text-lg font-bold" href="#">X</a>
+<a class="text-slate-500 hover:text-neon-purple transition-colors text-lg font-bold" href="#">GH</a>
+<a class="text-slate-500 hover:text-neon-green transition-colors text-lg font-bold" href="#">DS</a>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+<!-- BEGIN: LogicScripts -->
+<script data-purpose="console-log-interaction">
+    console.log("%c NODE_X7 ONLINE ", "background: #39FF14; color: #000; font-weight: bold;");
+    // Minor interactive elements can be added here
+  </script>
+<!-- END: LogicScripts -->
+</body></html>

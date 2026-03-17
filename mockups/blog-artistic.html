@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ELÉGANCE | Artistic Portfolio &amp; Journal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1754cf",
+                        "background-light": "#fdfcf9", /* Elegant beige background */
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Newsreader', serif;
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 10px;
+            gap: 24px;
+        }
+        .masonry-item {
+            grid-row-end: span 40;
+        }
+        .masonry-item.tall {
+            grid-row-end: span 60;
+        }
+        .masonry-item.short {
+            grid-row-end: span 30;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">fluid</span>
+<h2 class="text-2xl font-semibold tracking-tight uppercase">Elégance</h2>
+</div>
+<nav class="hidden md:flex items-center gap-12">
+<a class="text-sm uppercase tracking-widest hover:text-primary transition-colors" href="#">Portfolio</a>
+<a class="text-sm uppercase tracking-widest hover:text-primary transition-colors font-bold" href="#">Journal</a>
+<a class="text-sm uppercase tracking-widest hover:text-primary transition-colors" href="#">About</a>
+<a class="text-sm uppercase tracking-widest hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="bg-primary text-white px-6 py-2 rounded-full text-sm uppercase tracking-wider font-medium hover:opacity-90 transition-opacity">
+                        Inquiry
+                    </button>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-7xl mx-auto px-6 py-12 md:py-20 w-full">
+<!-- Hero Title -->
+<div class="max-w-4xl mb-16">
+<h1 class="text-5xl md:text-8xl font-medium leading-tight tracking-tight mb-6">
+                    Curating <span class="italic font-light">Atmospheres</span> through Light &amp; Form.
+                </h1>
+<p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-light leading-relaxed">
+                    A collection of architectural studies, minimalist captures, and visceral storytelling.
+                </p>
+</div>
+<!-- Masonry Grid Section -->
+<section class="mb-32">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Column 1 -->
+<div class="flex flex-col gap-8">
+<div class="group cursor-crosshair overflow-hidden rounded-xl">
+<div class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist modern lamp in a bright white room" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCCS9ezI0kImxGVgsoJf6H9Yr00HvF47nM84qZWpuidXjvQNzwbgoS7Cfdv4RLLbI4MMJ0NrFV7iNwuZ2LZ8GoIUunLw7_4p0JwhvE6OTN0bNPL-AQ6jEiWgVekQx0KomMJp3QBedDuQR1vcqmO8hoVNb1c45gxD81zJ_mTjepgnIs_WcLKqxTtX38pYoRvhhUJ9sk_tmmbjOmKUI8d0e4O8Twixeqrjh5gD1mDvZMQLjvn8waiss7f4pEe6F8Gll2xz2w86lHVeTI");'></div>
+<div class="mt-4">
+<span class="text-xs uppercase tracking-widest text-slate-400">01 / Architecture</span>
+<h3 class="text-lg mt-1 italic">Shadow Play on White Concrete</h3>
+</div>
+</div>
+<div class="group cursor-crosshair overflow-hidden rounded-xl">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Monochrome abstract architectural lines against clear sky" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxlIu_uJl5QBrBtuq8jOtXI7wdR78t3rmcNqAGXWwBjNhuED9jjANU1smWTGDkg64SnvOPBuCSjE7gIWUsnjsPA84e_0mk9tc01XtHSK80IBGGHsIMgpPGn_NK__pu8fYTW1ZlISl8BVjNvM6L7vMQxT_2Qy3f2hQJTY6RARdgXT3DSURMCQqGfc_IwO9qntcSEkgHGklivcLKtOQ2xNxVoe53GOvNRzea8izOhTMLEoEZ2V2rcd4ZWdLuV_bFkHRyl8k6AQvnHIg");'></div>
+<div class="mt-4">
+<span class="text-xs uppercase tracking-widest text-slate-400">02 / Geometry</span>
+<h3 class="text-lg mt-1 italic">The Brutalist Curve</h3>
+</div>
+</div>
+</div>
+<!-- Column 2 -->
+<div class="flex flex-col gap-8 md:pt-16">
+<div class="group cursor-crosshair overflow-hidden rounded-xl">
+<div class="w-full bg-center bg-no-repeat aspect-[2/3] bg-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Small minimalist wooden cabin in a snowy landscape" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJFZmdGdwGRbag3mDn95tgcEV85jmYmTkia6VLNxfwzrEEeoz4Xt3olam-NzHrAwlKaPuJkrOpO-gYSWspoGjIetJ9TM-Wx3ET8PpVC0HONeuoDYMTBxhRoV3yfutyQJaGvZifou_xLNLMMHuj54oqKYDMwd-eF8c7ErGqwmNuCngxwRO5AHUYa_CG0DVg_EaXvLgBxH98IwnIHbgm3tCm-fyujKegJIzW3aZGEYNSJ80rWElNzrCzwMXYSJKtjP0jto_9XIAolcI");'></div>
+<div class="mt-4">
+<span class="text-xs uppercase tracking-widest text-slate-400">03 / Nature</span>
+<h3 class="text-lg mt-1 italic">Isolation &amp; Serenity</h3>
+</div>
+</div>
+<div class="group cursor-crosshair overflow-hidden rounded-xl">
+<div class="w-full bg-center bg-no-repeat aspect-[4/5] bg-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Elegant art gallery with white walls and soft lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA4hbM8Nd2kVEvA-mEUJ4TUIF0w-SDhUM1IZqL_S0btMztTKUcSdjCC3x63xLq2ds3ifEtbT2z4ZtXqmX8M73n6JqZuYB8_RwyOGFSOW9Yaltz6UGMpwtAuD6M_CUL64g0sleQDLowVDnFPAina69oZN3-GdgjubSqirhU-1rjBkBbr58-8WMCvcnuThUA0GUjLCYFLoDywDxluZoxjo6PRMMwKWFfhHB2sowO5o80HcoEZQJmVn4JZfgqQNcUjUwjfOr8Zimodob4");'></div>
+<div class="mt-4">
+<span class="text-xs uppercase tracking-widest text-slate-400">04 / Interior</span>
+<h3 class="text-lg mt-1 italic">Curated Silence</h3>
+</div>
+</div>
+</div>
+<!-- Column 3 -->
+<div class="flex flex-col gap-8">
+<div class="group cursor-crosshair overflow-hidden rounded-xl">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Abstract reflection of light on glass surfaces" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDInC3kofqwElSBsd8lliYoiRpPrhGH5_DBTKiOft9H4HtEUAZJUIbfARYIKLrHFioHaKbBiCb8ZBZFLDkCEdMDKMZJ4q0tFTKB4-xkgLFvHTexjuxFNLDRAkqSsSdySBlHDbvDTZzEaroflkfP2maCVnkPPXP4y7etWP7QWdlH64RLHOhB7uBFzKC1KCb_PHheDO42Zw2Rqfb9cEuchPXzEdKSgV_gOyQ14dtRoLdL511GtbsEyknHraQ39px23S1xI1ASGfuGug8");'></div>
+<div class="mt-4">
+<span class="text-xs uppercase tracking-widest text-slate-400">05 / Abstract</span>
+<h3 class="text-lg mt-1 italic">Refracted Reality</h3>
+</div>
+</div>
+<div class="group cursor-crosshair overflow-hidden rounded-xl">
+<div class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Soft light through linen curtains in a serene bedroom" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAsDKUB_VecBSeCYyup6chVYiOh0GKsLYqsTavEKT7PhnXKXyoDxyBzishQ6k9oQPso1X-_nf_EK_bzPsv51dJSEt0rodMcIFYzUecqebvMVoE1Jl0ZRYZCoiksinquEV1713dZiLTP8GKFvzzy8RuM37mBXPIipgrCzeQQhKXgNT8iEwFgw8bHNo_XjtjKcqFcQq9kHBeB0nt1IMES-iDnmd67qI-wSu1LYYn2Aed1xHq9rV1Te8fnqK2-1quCO4iVir79gaK6250");'></div>
+<div class="mt-4">
+<span class="text-xs uppercase tracking-widest text-slate-400">06 / Mood</span>
+<h3 class="text-lg mt-1 italic">Morning Softness</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Latest Journal Entries -->
+<section class="border-t border-slate-200 dark:border-slate-800 pt-20">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-2xl">
+<h2 class="text-sm uppercase tracking-[0.3em] text-primary mb-4 block font-bold">The Journal</h2>
+<h3 class="text-4xl md:text-5xl font-medium italic">Thoughts on design, life &amp; the pursuit of aesthetic clarity.</h3>
+</div>
+<a class="text-sm uppercase tracking-widest border-b-2 border-primary pb-1 font-bold hover:text-primary transition-colors" href="#">View All Entries</a>
+</div>
+<div class="space-y-12">
+<!-- Entry 1 -->
+<article class="group cursor-pointer flex flex-col md:flex-row gap-8 items-start py-8 border-b border-slate-200/50 dark:border-slate-800/50 hover:bg-primary/[0.02] transition-colors rounded-lg px-4 -mx-4">
+<div class="md:w-1/4">
+<p class="text-slate-400 text-sm tracking-widest uppercase">May 14, 2024</p>
+<p class="text-slate-400 text-sm mt-1">Philosophy / 08 Min Read</p>
+</div>
+<div class="md:w-1/2">
+<h4 class="text-2xl md:text-3xl font-medium group-hover:text-primary transition-colors mb-4">The Quiet Luxury of Undisturbed Space</h4>
+<p class="text-slate-600 dark:text-slate-400 font-light leading-relaxed line-clamp-2 italic">
+                                Exploring how physical emptiness in modern architecture translates to mental clarity in our daily lives. Why we must resist the urge to fill every corner.
+                            </p>
+</div>
+<div class="md:w-1/4 flex justify-end">
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform duration-300">arrow_forward_ios</span>
+</div>
+</article>
+<!-- Entry 2 -->
+<article class="group cursor-pointer flex flex-col md:flex-row gap-8 items-start py-8 border-b border-slate-200/50 dark:border-slate-800/50 hover:bg-primary/[0.02] transition-colors rounded-lg px-4 -mx-4">
+<div class="md:w-1/4">
+<p class="text-slate-400 text-sm tracking-widest uppercase">April 28, 2024</p>
+<p class="text-slate-400 text-sm mt-1">Tech / 12 Min Read</p>
+</div>
+<div class="md:w-1/2">
+<h4 class="text-2xl md:text-3xl font-medium group-hover:text-primary transition-colors mb-4">Digital Minimalism in an Algorithmic Age</h4>
+<p class="text-slate-600 dark:text-slate-400 font-light leading-relaxed line-clamp-2 italic">
+                                Reclaiming your attention span by curating your digital feed as if it were a physical gallery space.
+                            </p>
+</div>
+<div class="md:w-1/4 flex justify-end">
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform duration-300">arrow_forward_ios</span>
+</div>
+</article>
+<!-- Entry 3 -->
+<article class="group cursor-pointer flex flex-col md:flex-row gap-8 items-start py-8 border-b border-slate-200/50 dark:border-slate-800/50 hover:bg-primary/[0.02] transition-colors rounded-lg px-4 -mx-4">
+<div class="md:w-1/4">
+<p class="text-slate-400 text-sm tracking-widest uppercase">March 12, 2024</p>
+<p class="text-slate-400 text-sm mt-1">Craft / 05 Min Read</p>
+</div>
+<div class="md:w-1/2">
+<h4 class="text-2xl md:text-3xl font-medium group-hover:text-primary transition-colors mb-4">Wabi-Sabi: The Beauty of Imperfection</h4>
+<p class="text-slate-600 dark:text-slate-400 font-light leading-relaxed line-clamp-2 italic">
+                                Lessons from Japanese aesthetics on finding peace in the weathered, the worn, and the temporary.
+                            </p>
+</div>
+<div class="md:w-1/4 flex justify-end">
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform duration-300">arrow_forward_ios</span>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-100 py-20 px-6 mt-32">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+<div class="max-w-sm">
+<h2 class="text-3xl font-medium uppercase tracking-tight mb-6">Elégance</h2>
+<p class="text-slate-400 font-light leading-relaxed">
+                        An exploration of visual poetry and spatial narratives. Based in Paris, working globally.
+                    </p>
+</div>
+<div class="flex flex-wrap gap-16 md:gap-32">
+<div>
+<h4 class="text-xs uppercase tracking-[0.3em] text-slate-500 mb-6 font-bold">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="hover:text-primary transition-colors" href="#">Portfolio</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Journal</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">About</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Inquiry</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs uppercase tracking-[0.3em] text-slate-500 mb-6 font-bold">Connect</h4>
+<ul class="space-y-4">
+<li><a class="hover:text-primary transition-colors" href="#">Instagram</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Twitter</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">LinkedIn</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Substack</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto border-t border-slate-800 mt-20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs tracking-widest uppercase text-slate-500 font-bold">
+<p>© 2024 Elégance Studio. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="hover:text-slate-100 transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-slate-100 transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
